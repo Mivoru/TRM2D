@@ -1,0 +1,18 @@
+SELECTED_OUTPUT
+-reset false
+-user_punch true
+-charge_balance true
+-pH true
+-pe true
+-water true
+-totals Cl Li 
+
+SOLUTION 2
+	pH 7 		charge		#charge balance
+	pe 4 
+	Cl 1 
+	Li 0
+	water 0.5
+    units     mol/l
+    density   1
+

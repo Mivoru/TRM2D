@@ -1,0 +1,10 @@
+SOLUTION 1
+    temp      25
+    pH        7
+    pe        4
+    redox     pe
+    units     mmol/kgw
+    density   1
+    Na        0.0
+    Cl        0.0
+    -water    1 # kg

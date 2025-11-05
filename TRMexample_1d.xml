@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TRM xsi:schemaLocation="DHI.PASTRM C:\MyFiles\TACR\Epsilon02\TransportSim\PasTRM\Example5\PasTRMv10_02.xsd" xmlns="DHI.PASTRM" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<LogFile filePrefix="Log\Log_" fileSuffix=".log" logDetails="BasicComponentMessages" />
+
+	<Quantities>
+		<None 			quantityID="0">1			</None>
+		<Time 			quantityID="1">day		</Time>
+		<Length 		quantityID="2">m			</Length>
+		<Volume 		quantityID="3">m3		</Volume>
+		<Flow 			quantityID="4">m3/d	</Flow>
+		<Temperature quantityID="31">K		</Temperature>
+		<Pressure 	quantityID="32">kPa	</Pressure>
+		<Mass 			quantityID="33">kg		</Mass>
+		<Concentration>
+			<Liquids 	quantityID="101 ">mg/l		</Liquids>
+			<Phases 	quantityID="102">mg/kg	</Phases>
+			<Gases 	quantityID="103">mol/l		</Gases>
+		</Concentration>
+	</Quantities>
+
+	<TransportModule name="TRM" version="2020.01.13" type="console">
+		<Time quantityID="0">
+			<Init>0</Init>
+			<End>20</End>
+			<Step idTimeStep="0">1</Step>
+			<BorderCondChanges>
+				<Step idTimeStep="10">1</Step>
+			</BorderCondChanges>
+		</Time>
+		<GridSize>
+			<Nrows>40</Nrows>
+			<Ncols>1</Ncols>
+		</GridSize>
+		<GridElements>
+            <Volume typeID="denseVector" dataTypeID="double" Nrows="40" quantityID="3">
+                <Data>5</Data>
+            </Volume>
+			<InOutFlow typeID="sparseVector" dataTypeID="double" Nrows="40" quantityID="4" idTimeStep="0">
+				<IndexData>
+					1	-1
+					40	1
+				</IndexData>
+			</InOutFlow>
+			<InOutFlow typeID="sparseVector" dataTypeID="double" Nrows="40" quantityID="4" idTimeStep="10">
+				<IndexData>
+					1	0.5
+					5	-1
+					40	0.5
+				</IndexData>
+			</InOutFlow>
+		</GridElements>
+		<GridElements2GridElements>
+		</GridElements2GridElements>
+		<InComponents idTimeStep="0">
+			<Component id="0" name="Pas2Phr" typeID="sparseMatrix" dataTypeID="double" Nrows="40" quantityID="101">
+				<IndexData>
+					1	100
+				</IndexData>
+			</Component>
+		</InComponents>
+		<InComponents idTimeStep="10">
+			<Component id="0" name="Pas2Phr" typeID="sparseMatrix" dataTypeID="double" Nrows="40" quantityID="101">
+				<IndexData>
+					5	50
+				</IndexData>
+			</Component>
+		</InComponents>
+		<TransportComponents idTimeStep="0" Time="0">
+			<Component id="0" name="Pas2Phr" typeID="denseMatrix" dataTypeID="double" Nrows="40" quantityID="101">
+				<Data>
+					3
+				</Data>
+			</Component>
+		</TransportComponents>
+	</TransportModule>
+
+	<ReactionModule name="PhreeqCRM" version="3.3.11-12535" runReactionStep="1">
+		<Nthreads>8</Nthreads>
+		<PhreeqcDatabase directoryPath="inputs">
+			phreeqc.dat
+		</PhreeqcDatabase>
+		<OnInit writeOutput="true" errorHandlerMode="1" componentH2O="false" rebalanceFraction="0.5" rebalanceByCell="true" useSolutionDensityVolume="false" setPartitionUZSolids="false" unitsSolution="1" unitsPPassemblage="1" unitsExchange="1" unitsSurface="1" unitsGasPhase="1" unitsSSassemblage="1" unitsKinetics="1">
+			<InitCond mapValue="3" directoryPath="inputs">domain3.phr</InitCond>
+			<BorderCond mapValue="100" directoryPath="inputs" idTimeStep="0">bc_amd.phr</BorderCond>
+			<BorderCond mapValue="50" directoryPath="inputs" idTimeStep="10">bc_domain2.phr</BorderCond>
+		</OnInit>
+		<OnActivation initFrom="MapComponent" borderCondChange="true">
+			<InitCond>
+				<MapComponent componentID="0"/>
+			</InitCond>
+            <BorderCond>
+                <IDTimeStep>0</IDTimeStep>
+                <IDTimeStep>10</IDTimeStep>
+            </BorderCond>
+		</OnActivation>
+        <RunCells timeConversion="1.1574e-5" representativeVolume="1" saturation="1" density="1" pressure="1" temperature="20">
+            <Run idTimeStep="0" time="0">
+            </Run>
+        </RunCells>
+        <PhreeqcOutputs>
+            <RunOutputs directoryPath="Results" prefixFilename="pichem_amd_1D" writeCells="all" writeSteps="all">
+                <WriteCell id="0"/>
+                <WriteStep id="0"/>
+            </RunOutputs>
+            <DumpFile></DumpFile>
+        </PhreeqcOutputs>
+	</ReactionModule>
+
+	<ResultFile directoryPath="Results" filename="results.xml" useCsvSubdirs="true">
+		<Transport writeCells="all" writeSteps="all">
+			<LoopStep>2</LoopStep>
+		</Transport>
+		<Reaction writeCells="all" writeSteps="all">
+			<LoopStep>1</LoopStep>
+		</Reaction>
+	</ResultFile>
+
+</TRM>

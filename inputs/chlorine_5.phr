@@ -1,0 +1,10 @@
+SOLUTION 1
+    temp      25
+    pH        4
+    pe        4
+    redox     pe
+    units     mg/l
+    density   1
+    Na        600
+    Cl        600
+    -water    1 # kg

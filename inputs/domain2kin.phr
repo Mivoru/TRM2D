@@ -1,0 +1,62 @@
+CALCULATE_VALUES
+VOLUME
+-start
+10 volume = (PHASE_VM("Quartz")*(EQUI("Quartz")+KIN("Quartz")))
+20 SAVE volume
+-end
+
+SELECTED_OUTPUT
+-reset false
+-user_punch true
+-charge_balance true
+-pH true
+-pe true
+-water true
+-totals Ca Mg Na K Fe Fe(2) Fe(3) Cl S S(6) O(0) S N
+-saturation_indices Quartz
+-equilibrium_phases Quartz
+-kinetic_reactants Quartz
+-calculate_values VOLUME
+
+SOLUTION 5
+-pH 7.0
+-temp 25.0
+-units mg/l
+Ca 20
+Mg 7.1
+Na 14.0
+K 3.3
+Fe 0.0
+Cl 34.0
+S(6) 0.5
+N(+5) 25.0
+Alkalinity 253 as HCO3
+Si 89.0
+
+USE solution 5
+RATES 5
+Quartz
+-start
+1 rem rate = S * (1-(IAP/K)) *  EXP(-Ea/RT) * ( k + k(H+)*ACT(H+)^n )     	mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = S * (1-SR("Quartz")) * EXP(-PARM(2)/(8.3145*TK)) * (PARM(1) + (10^(-12.3)) *(ACT("H+"))^0.55 )
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+KINETICS 5
+-steps       1 in 1 steps # seconds
+-step_divide 1
+-runge_kutta 3
+-bad_step_max 500
+Quartz
+-m0   1.040
+-parms    5.13e-17  9579   60e12      # sem patri 60
+
+SAVE solution 5

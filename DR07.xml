@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TRM xsi:schemaLocation="DHI.PASTRM C:\MyFiles\TACR\Epsilon02\TransportSim\PasTRM\Example5\PasTRMv10_02.xsd" xmlns="DHI.PASTRM" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+	<LogFile filePrefix="Log\Log_" fileSuffix=".log" logDetails="BasicComponentMessages" />
+
+	<Quantities>
+		<None 			quantityID="0">1			</None>
+		<Time 			quantityID="1">s		</Time>
+		<Length 		quantityID="2">m			</Length>
+		<Volume 		quantityID="3">m3		</Volume>
+		<Flow 			quantityID="4">m3/d	</Flow>
+		<Temperature quantityID="31">K		</Temperature>
+		<Pressure 	quantityID="32">kPa	</Pressure>
+		<Mass 			quantityID="33">kg		</Mass>
+		<Concentration>
+			<Liquids 	quantityID="101">mg/l		</Liquids>
+			<Phases 	quantityID="102">mg/kg	</Phases>
+			<Gases 	quantityID="103">mol/l		</Gases>
+		</Concentration>
+	</Quantities>
+
+	<TransportModule name="TRM" version="2020.01.13" type="console">
+		<Time quantityID="0">
+			<Init>0</Init>
+			<End>86400</End>
+			<Step idTimeStep="0">3600</Step>
+		</Time>
+		<GridSize>
+			<Nrows>1</Nrows>
+			<Ncols>38</Ncols>
+		</GridSize>
+		<GridElements>
+            		<Volume typeID="denseVector" dataTypeID="double" Nrows="38" quantityID="3">
+                		<IndexData>
+                			1	0.001
+                			2	0.001
+                			3	0.001
+                			4	0.001
+                			5	0.001
+                			6	0.001
+                			7	0.001
+                			8	0.001
+                			9	0.001
+                			10	0.0001
+                			11	0.0001
+                			12	0.0001
+                			13	0.0001
+                			14	0.0001
+                			15	0.0001
+                			16	0.0001
+                			17	0.0001
+                			18	0.0001
+                			19	0.0001
+					20	0.0001
+                			21	0.0001
+                			22	0.0001
+                			23	0.0001
+                			24	0.0001
+                			25	0.0001
+                			26	0.0001
+                			27	0.0001
+                			28	0.0001
+                			29	0.0001
+                			30	0.001
+                			31	0.001
+                			32	0.001
+                			33	0.001
+                			34	0.001
+                			35	0.001
+                			36	0.001
+                			37	0.001
+                			38	0.001
+                		</IndexData>
+            		</Volume>
+			<Porosity typeID="denseVector" dataTypeID="double" Nrows="38" quantityID="0">
+                		<IndexData>
+                			1	0.423
+                			2	0.423
+                			3	0.423
+                			4	0.423
+                			5	0.423
+                			6	0.423
+                			7	0.423
+                			8	0.423
+                			9	0.423
+                			10	0.423
+                			11	0.423
+                			12	0.423
+                			13	0.423
+                			14	0.423
+                			15	0.423
+                			16	0.423
+                			17	0.423
+                			18	0.423
+                			19	0.423
+					20	0.110
+                			21	0.110
+                			22	0.110
+                			23	0.110
+                			24	0.110
+                			25	0.110
+                			26	0.110
+                			27	0.110
+                			28	0.110
+                			29	0.110
+                			30	0.110
+                			31	0.110
+                			32	0.110
+                			33	0.110
+                			34	0.110
+                			35	0.110
+                			36	0.110
+                			37	0.110
+                			38	0.110
+                		</IndexData>
+			</Porosity>
+			<DeltaX typeID="sparseVector" dataTypeID="double" Nrows="38" quantityID="2">
+                		<IndexData>
+                			1	0.001
+                			2	0.001
+                			3	0.001
+                			4	0.001
+                			5	0.001
+                			6	0.001
+                			7	0.001
+                			8	0.001
+                			9	0.001
+                			10	0.0001
+                			11	0.0001
+                			12	0.0001
+                			13	0.0001
+                			14	0.0001
+                			15	0.0001
+                			16	0.0001
+                			17	0.0001
+                			18	0.0001
+                			19	0.0001
+					20	0.0001
+                			21	0.0001
+                			22	0.0001
+                			23	0.0001
+                			24	0.0001
+                			25	0.0001
+                			26	0.0001
+                			27	0.0001
+                			28	0.0001
+                			29	0.0001
+                			30	0.001
+                			31	0.001
+                			32	0.001
+                			33	0.001
+                			34	0.001
+                			35	0.001
+                			36	0.001
+                			37	0.001
+                			38	0.001
+                		</IndexData>
+			</DeltaX>
+			<DeltaY typeID="sparseVector" dataTypeID="double" Nrows="1" quantityID="2">
+				<IndexData>
+					1	0.01
+				</IndexData>
+			</DeltaY>
+			<InOutDiff typeID="sparseVector" dataTypeID="double" Nrows="38" quantityID="2">
+				<IndexData>
+					1	0
+				</IndexData>
+			</InOutDiff>		
+			<InOutFlow typeID="sparseVector" dataTypeID="double" Nrows="38" quantityID="4" idTimeStep="0">
+				<IndexData>
+					1	0
+				</IndexData>
+			</InOutFlow>
+		</GridElements>
+		<GridElements2GridElements>
+		</GridElements2GridElements>
+		<InComponents idTimeStep="0">
+			<Component id="0" name="Pas2Phr" typeID="sparseMatrix" dataTypeID="double" Nrows="38" quantityID="101">
+				<IndexData>
+					1	10
+				</IndexData>
+			</Component>
+		</InComponents>
+		<TransportComponents idTimeStep="0" Time="0">
+			<Component id="0" name="Pas2Phr" typeID="denseMatrix" dataTypeID="double" Nrows="38" quantityID="101">
+				<IndexData>
+					1	10
+					2	10
+					3	10
+					4	10
+					5	10
+					6	10
+					7	10
+					8	10
+					9	10
+					10	10
+					11	10
+					12	10
+					13	10
+					14	10
+					15	10
+					16	10
+					17	10
+					18	10
+					19	10
+					20	20
+					21      20
+					22	20
+					23	20
+					24	20
+					25	20
+					26	20
+					27	20
+					28	20
+					29	20
+					30	20
+					31	20
+					32	20
+					33	20
+					34	20
+					35	20
+					36	20
+					37	20
+					38	20
+				</IndexData>
+			</Component>
+		</TransportComponents>
+		<DiffusionCoefficients>
+			<DiffCoefficient>1.03e-10</DiffCoefficient>
+		</DiffusionCoefficients>
+	</TransportModule>
+
+	<ReactionModule name="PhreeqCRM" version="3.3.11-12535" runReactionStep="1">
+		<Nthreads>8</Nthreads>
+		<PhreeqcDatabase directoryPath="inputs">
+			phreeqc.dat
+		</PhreeqcDatabase>
+		<OnInit writeOutput="true" errorHandlerMode="1" componentH2O="false" rebalanceFraction="0.5" rebalanceByCell="true" useSolutionDensityVolume="false" setPartitionUZSolids="false" unitsSolution="1" unitsPPassemblage="1" unitsExchange="1" unitsSurface="1" unitsGasPhase="1" unitsSSassemblage="1" unitsKinetics="1">
+			<InitCond mapValue="10" directoryPath="inputs">levyroztok07.pqi</InitCond>
+			<InitCond mapValue="20" directoryPath="inputs">pravyroztok07.pqi</InitCond>
+			<BorderCond mapValue="10" directoryPath="inputs" idTimeStep="0">levyroztok07.pqi</BorderCond>
+		</OnInit>
+		<OnActivation initFrom="MapComponent" borderCondChange="true">
+			<InitCond>
+				<MapComponent componentID="0"/>
+			</InitCond>
+            <BorderCond>
+                <IDTimeStep>0</IDTimeStep>
+            </BorderCond>
+		</OnActivation>
+        <RunCells timeConversion="1.1574e-5" representativeVolume="1" saturation="1" density="1" pressure="1" temperature="38">
+            <Run idTimeStep="0" time="0">
+            </Run>
+        </RunCells>
+        <PhreeqcOutputs>
+            <RunOutputs directoryPath="Results" prefixFilename="pichem_amd_1D" writeCells="all" writeSteps="all">
+                <WriteCell id="0"/>
+                <WriteStep id="0"/>
+            </RunOutputs>
+            <DumpFile></DumpFile>
+        </PhreeqcOutputs>
+	</ReactionModule>
+
+	<ResultFile directoryPath="Results" filename="results.xml" useCsvSubdirs="true">
+		<Transport writeCells="all" writeSteps="all">
+			<LoopStep>6</LoopStep>
+		</Transport>
+		<Reaction writeCells="all" writeSteps="all">
+			<LoopStep>6</LoopStep>
+		</Reaction>
+	</ResultFile>
+
+</TRM>

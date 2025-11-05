@@ -1,0 +1,6 @@
+SOLUTION 1 				#initial solutions for saturation of left side of the column
+#	water 0.5
+        units mmol/l
+	pH 7 		charge		#charge balance
+	pe 4 
+	Cl 1

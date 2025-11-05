@@ -1,0 +1,40 @@
+SOLUTION 1
+
+units	mol/L
+	pH	8.279 charge
+	pe	-2.714      
+	Ca	4.938e-04   
+	C(4)	9.813e-04      	
+
+
+EQUILIBRIUM_PHASES 1
+
+#	Calcite	0.0 	4.938e-04  		# pùvodnì jsem zkoušela rovnovážný model, ale v tom pøípadì je zmìna vždy pouze v první cele dále již difunduje rovnovážný roztok 
+	CO2(g)	-3.5	1
+
+RATES 1			
+
+Calcite
+-start
+1 rem rate = S * (1-(IAP/K)) * k * EXP(-Ea/RT)	mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = S * (1-SR("Calcite")) * PARM(1) *  EXP(-PARM(2)/(8.3145*TK)) 
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+KINETICS 1		# parameters for kinetic reaction , m0 = initial molar mass of reactant
+
+Calcite
+-m0  4.938e-04   
+-parms   1.0e-9  3543   221		# k, Ea, SSA	# k(Calcite) = 2.76E-05 mol/m2/s  to je pøíliš rychlé v porovnání s difúzí Ca a zmìna probíhá jen v první cele
+
+-steps 10*10  day			# poèet krokù x délka kroku  , jednotky mohou být second, minute, hour, day, year (default second), program pøepoèítá sám na sekundy
+-step_divide   10
+-cvode  true

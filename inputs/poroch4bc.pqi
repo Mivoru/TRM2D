@@ -1,0 +1,7 @@
+SOLUTION 0		#	rychlostní konstanta rozpouštìní kalcitu musí být srovnatelná s difúzním koeficientem Ca, jinak bude stejný problém jako u rovnovážného modelu, takže zmìna bude jen v první cele
+
+units	mol/L
+	pH	8.5		# mìò pH od 7.5 do 8.5
+	Ca	5e-4	
+	C(4)	1	CO2(g)	-3.5
+END

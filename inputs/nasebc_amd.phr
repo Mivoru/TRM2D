@@ -1,0 +1,14 @@
+SOLUTION 1 PURE WATER
+units mol/l
+temp 25.0
+pH 5.361
+Na 7.326e-02
+K 4.475e-13
+Ca 8.350e-03
+Mg 1.231e-05
+Cl 9.785e-05
+S(6) 2.940e-01 #as SO4
+N(5) 1.927e-050.27 #as NO3
+Al 7.314e-02 
+Fe 1.428e-01 
+Si 9.239e-05 

@@ -1,0 +1,24 @@
+SELECTED_OUTPUT
+-reset false
+-user_punch true
+-charge_balance true
+-pH true
+-pe true
+-water true
+-totals Ca C 
+-saturation_indices Calcite 
+-equilibrium_phases Calcite 
+
+SOLUTION 2
+    temp      25
+    pH        4
+    pe        4
+    redox     pe
+    units     mg/l
+    density   1
+    C(4)      0.02314
+    Ca        0.05000
+    -water    1 # kg
+
+EQUILIBRIUM_PHASES 1
+    Calcite 0 0.001

@@ -1,0 +1,36 @@
+SELECTED_OUTPUT
+-file Porosity_bezdif_bezkin.sel
+-high_precision false
+-reset true
+-pH true
+-rxn false
+-sim false
+-state false 
+-solution true
+-distance true
+-time true
+-pe true
+-temp false
+-alk false
+-mu true
+-charge false
+-water false
+-percent_error false
+#-calculate_values M(Calcite)	Delta_M(Calcite) 	V(Calcite)	Delta_V(Calcite) 	Eps	LOG_Delta_Eps
+#-molalities	Ca+2	HCO3-
+-total	Ca	C
+-active true
+
+SOLUTION 1
+
+units	mol/L
+	pH	8.279 charge
+	pe	-2.714      
+	Ca	4.938e-04   
+	C(4)	9.813e-04      	
+
+
+EQUILIBRIUM_PHASES 1
+
+	Calcite	0.0 	4.938e-04  		# pùvodnì jsem zkoušela rovnovážný model, ale v tom pøípadì je zmìna vždy pouze v první cele dále již difunduje rovnovážný roztok 
+	CO2(g)	-3.5	1

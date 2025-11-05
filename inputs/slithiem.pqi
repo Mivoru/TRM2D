@@ -1,0 +1,8 @@
+SOLUTION 2					# source of conservative tracer in the middle of the column
+#	water 0.5
+        units mmol/l
+	Li 1					# C0 = 1 mmol/L, konzervativní stopovaè - v databázi PhreeqC nejsou pro Li definovány žádné reakce, v databázi Thermochimie jsem zakomentovala jedinou reakci srážení Li(cr)
+	pH 7 		charge		#charge balance
+	pe 4 
+	Cl 1 
+	

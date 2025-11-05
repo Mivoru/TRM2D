@@ -1,0 +1,42 @@
+SELECTED_OUTPUT
+-reset false
+-user_punch true
+-charge_balance true
+-pH true
+-pe true
+-water true
+-high_precision false
+-rxn false
+-sim false
+-state false 
+-solution true
+-distance true
+-time true
+-temp false
+-alk false
+-mu true
+-percent_error false
+#-calculate_values M(Calcite)	Delta_M(Calcite) 	V(Calcite)	Delta_V(Calcite) 	Eps	LOG_Delta_Eps
+-molalities	Ca+2	HCO3-
+-total	Ca	C
+-active true
+-saturation_indices Calcite 
+-equilibrium_phases Calcite 
+
+SOLUTION 11 			#initial solutions for saturation of the right side of the column
+	water 0.11
+	units mol/L
+				#EX_PW	#EX_GW	#NO-EX_PW	#NO_EX_GW
+	pH 	13.1		#13.2		#13.1		#12.47	#12.37
+	pe	-8.92		#5.39		#-8.92	#-6.28	#-7.13
+	Na	7.40E-02	#3.5E-02	#7.40E-02	#0		#8.89E-02
+	Ca	2.70E-3	#1.6E-03	#2.70E-3	#2.03E-02	#4.43E-02
+	Mg	7.62E-10	#5.4E-10	#7.62E-10	#3.24E-09	#5.41E-09
+	K	2.51E-1	#2.1E-01	#2.51E-1	#0		#8.76E-04
+	S(6)	2.89E-4	#4.2E-04	#2.89E-4	#8.27E-06	#9.61E-06
+	Cl	1.39E-1	#0		#1.39E-1	#0		#1.40E-01
+	Si	2.92E-5	#4.2E-05	#2.92E-5	#3.68E-06	#3.25E-06
+	C(4)	1.47E-6	#2E-06	#1.47E-6	#1.87E-07	#2.04E-07
+	Al	2.16E-4	#2.8E-04	#2.16E-4	#4.29E-05	#3.87E-05
+ 	 #Fe(+2) 	0 #2e-7	
+ 	 

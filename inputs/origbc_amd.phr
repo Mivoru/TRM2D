@@ -1,0 +1,24 @@
+SOLUTION 1 PURE WATER
+units ppm
+temp 25.0
+pH 7.0
+Na 2.05
+K 0.35
+Ca 1.42
+Mg 0.39
+Cl 3.47
+S(6) 2.19 #as SO4
+N(5) 0.27 #as NO3
+
+USE solution 1
+EQUILIBRIUM_PHASES 1
+Pyrite 0.0  6.016
+Albite	0	25.548
+Illite	0	3.196
+Gypsum	0	1.337
+Quartz	0	53.440
+
+REACTION 1
+	O2 1.0
+	0.5 moles in 100 steps
+SAVE solution 1

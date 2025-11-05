@@ -1,0 +1,43 @@
+SELECTED_OUTPUT
+-reset false
+-user_punch true
+-charge_balance true
+-pH true
+-pe true
+-water true
+-high_precision false
+-rxn false
+-sim false
+-state false 
+-solution true
+-distance true
+-time true
+-temp false
+-alk false
+-mu true
+-percent_error false
+#-calculate_values M(Calcite)	Delta_M(Calcite) 	V(Calcite)	Delta_V(Calcite) 	Eps	LOG_Delta_Eps
+-molalities	Ca+2	HCO3-
+-total	Ca	C
+-active true
+-saturation_indices Calcite 
+-equilibrium_phases Calcite 
+
+SOLUTION 1 			#initial solutions for saturation of the left side of the column with bentonite MX-80, equilibrated solutions of SKBGW+MX-80
+
+	water 0.423			#each cell has total volume = 1 l, water = water accessible porosity at saturation
+	pH 	7.33			
+	pe	10.97	
+	units mol/L
+
+	Na	2.30E-01	
+	Ca	1.37E-02	
+	Mg	6.89E-03
+	K	1.46E-03
+	S(6)	6.50E-02
+	Cl	1.39E-01
+	Si	1.81E-04
+	C(4)	2.30E-03		
+ 	 #Al	0	
+ 	 #Fe 0   
+

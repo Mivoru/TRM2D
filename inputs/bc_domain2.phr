@@ -1,0 +1,10 @@
+SOLUTION 1
+    temp      25
+    pH        5.809
+    pe        4
+    redox     pe
+    units     mg/l
+    density   1
+    C(4)      0.01430
+    Ca        0.04987
+    -water    1 # kg

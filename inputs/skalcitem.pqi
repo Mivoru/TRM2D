@@ -1,0 +1,10 @@
+	SOLUTION 20
+		water 0.5
+	      units mmol/l
+		Ca 1 calcite 0
+		pH 7 		
+		pe 4 
+		Cl 1 
+	      C(4) 1 charge
+	EQUILIBRIUM_PHASES 20
+	     calcite 0 10

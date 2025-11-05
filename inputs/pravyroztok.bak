@@ -1,0 +1,220 @@
+SOLUTION 11 			#initial solutions for saturation of the right side of the column
+	water 0.11
+	units mol/L
+				#EX_PW	#EX_GW	#NO-EX_PW	#NO_EX_GW
+	pH 	13.1		#13.2		#13.1		#12.47	#12.37
+	pe	-8.92		#5.39		#-8.92	#-6.28	#-7.13
+	Na	7.40E-02	#3.5E-02	#7.40E-02	#0		#8.89E-02
+	Ca	2.70E-3	#1.6E-03	#2.70E-3	#2.03E-02	#4.43E-02
+	Mg	7.62E-10	#5.4E-10	#7.62E-10	#3.24E-09	#5.41E-09
+	K	2.51E-1	#2.1E-01	#2.51E-1	#0		#8.76E-04
+	S(6)	2.89E-4	#4.2E-04	#2.89E-4	#8.27E-06	#9.61E-06
+	Cl	1.39E-1	#0		#1.39E-1	#0		#1.40E-01
+	Si	2.92E-5	#4.2E-05	#2.92E-5	#3.68E-06	#3.25E-06
+	C(4)	1.47E-6	#2E-06	#1.47E-6	#1.87E-07	#2.04E-07
+	Al	2.16E-4	#2.8E-04	#2.16E-4	#4.29E-05	#3.87E-05
+ 	 #Fe(+2) 	0 #2e-7	
+ 	 
+EQUILIBRIUM_PHASES 11		# equilibrating primary (initial) and secondary phases in the right side of column 
+ 		
+    C3AH6               0   0.142           	
+    Hydrotalcite-OH	0   0.015       	
+    Monocarboaluminate  0   0.032 
+#    Portlandite         0   1.274       
+#    Ettringite          0   0.032  
+#    CSH1.6 	        0   1.223          
+
+Calcite		0.0	0.0
+Gypsum		0.0	0.0
+
+HBeidellite-Na    0.0  0.0
+HBeidellite-Ca    0.0  0.0
+Phillipsite_K   	0.0  0.0
+Clinochlore   	0.0  0.0
+Hydrotalcite-OH 	0.0  0.0
+Magnesite(nat)    0.0  0.0
+Muscovite         0.0  0.0
+Phillipsite_K   	0.0  0.0
+Phillipsite_Na	0.0	0.0
+Sudoite		0.0	0.0
+
+#Antigorite  	0.0  0.0
+#Berthierine_Lorraine   0.0  0.0
+#Hematite    	0.0  0.0
+
+#CO2(g) 	-3.5 1
+#O2(g)	-0.7 	1
+
+EXCHANGE 11			# moles of exchangeable sites in pore water (Idiart 2020)
+				#equivalent fraction
+Na2Xa2       0.002   	# 0.03
+CaXa2        0.0487   	# 0.78
+K2Xa2        0.0117   	# 0.19
+    
+
+RATES 11		# definition of kinetic reaction in the right side of column
+
+Portlandite
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = PARM(1) * S * EXP(-PARM(2)/(8.3145*TK)) * (1-SR("Portlandite")) 
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+Ettringite
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+300 rate = PARM(1) * S * EXP(-PARM(2)/(8.3145*TK)) * (1-SR("Ettringite"))  
+40 moles = rate * TIME 
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+CSH1.6
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = PARM(1) * S * EXP(-PARM(2)/(8.3145*TK)) * (1-SR("CSH1.6"))  
+40 moles = rate * TIME 
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+Cristobalite
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = S * (1-SR("Cristobalite")) * PARM(1) *  EXP(-PARM(2)/(8.3145*TK)) 
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+Quartz
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = S * (1-SR("Quartz")) * (PARM(1) * EXP(-PARM(2)/(8.3145*TK)) + (10^(-12.3)) *(ACT("H+"))^0.55)
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+
+HMontmorillonite-HCNa   
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = S * (1-(SR("HMontmorillonite-HCNa"))^0.17) * (PARM(1)*EXP(-PARM(2)/(8.3145*TK)) + (10^(-10.8))*(ACT("H+"))^0.69 + (10^(-11.54))*(ACT("OH-"))^0.34)
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+
+Illite-Mg   
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = S * (1-SR("Illite-Mg")) * (PARM(1)*EXP(-PARM(2)/(8.3145*TK)) + (10^(-11.01))*(ACT("H+"))^0.52 + (10^(-11.51))*(ACT("OH-"))^0.38)
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+Microcline   
+-start
+1 rem rate = S * (1-(IAP/K)) * (k + k(H+)*ACT(H+) + k(OH-)*ACT(OH-) )     mol/s
+2 rem  S = m*SSA m2, SSA = specific surface area m2/mol
+3 rem m = current number of moles of mineral
+4 rem m0 = number of moles of mineral initially present
+5 rem SR = IAP/K
+10 S = m*PARM(3)
+20 if (m <= 0) then S = 1
+30 rate = S * (1-(SR("Microcline"))) * (PARM(1)*EXP(-PARM(2)/(8.3145*TK)) + (10^(-10.06))*(ACT("H+"))^0.5 + (10^(-21.2))*(ACT("OH-"))^0.82)
+40 moles = rate * TIME
+100 if (moles > m) then moles = m
+200 SAVE moles
+-end
+
+KINETICS 11		# parameters for kinetic reaction on the right side of column, m0 = initial molar mass of reactant
+
+Portlandite
+-m0  1.274
+-parms   1e-8    4186     874		 # k, Ea, SSA
+
+Ettringite
+-m0  0.032
+-parms   1e-8    4186    12300 
+
+CSH1.6
+-m0  1.223
+-parms   1e-7   4186    9855 
+
+
+Cristobalite
+-m0  0.0
+-parms   5e-13   6500    555		# k, Ea, SSA
+
+Quartz
+-m0   0
+-parms    5.13e-17  9579   60
+
+HMontmorillonite-HCNa   
+-m0  0
+-parms  9.3e-15  2270  305611
+
+Illite-Mg   
+-m0  0
+-parms  3.3e-17  2270  50987
+
+Microcline
+-m0	0
+-parms	3.89E-13	4186	591
+
+-steps 365*10  day		# poèet krokù x délka kroku  , jednotky mohou být second, minute, hour, day, year (default second), program pøepoèítá sám na sekundy
+-step_divide   10
+-cvode  true			# implicitní výpoèet, bez nìj pravdìpodobnì nebude program fungovat, pøi explicitním výpoètu program nekonvergoval
+
+
+INCREMENTAL_REACTIONS true	# výpoèet každého èasového kroku zaèíná na kroku pøedcházejícím, jinak by každý výpoèet zaèínal od t = 0
+

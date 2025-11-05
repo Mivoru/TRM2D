@@ -1,0 +1,32 @@
+SELECTED_OUTPUT
+-reset false
+-user_punch true
+-charge_balance true
+-pH true
+-pe true
+-water true
+-totals Fe Fe(2) Fe(3) S S(6) O(0) Ca Na K Mg Cl Si K
+-saturation_indices Pyrite Goethite Fe(OH)3(a) Calcite Gypsum K-Feldspar Kaolinite
+-equilibrium_phases Pyrite Goethite Fe(OH)3(a) Calcite Gypsum K-Feldspar Kaolinite
+
+SOLUTION 6 domain3.phr
+-pH 7.0
+-temp 25.0
+-units mg/l
+Ca 20
+Mg 7.1
+Na 14.0
+K 3.3
+Fe 0.0
+Cl 34.0
+S(6) 0.5
+N(+5) 25.0
+Alkalinity 253 as HCO3
+Si 15.0
+
+USE solution 6
+EQUILIBRIUM_PHASES 6
+Kaolinite 0.0 22.897
+Quartz 0.0 5.178
+SAVE solution 6
+END
