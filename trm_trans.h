@@ -58,11 +58,12 @@ public:
     arma::sp_mat grid_flow_modif;
 
     arma::sp_mat diff_flow_mat;  //novy radek
-    double diff_flow_coeff = 2.07142857142857e-4; //8.7/4.2e4; //novy radek
+   // double diff_flow_coeff = 2.07142857142857e-4; //8.7/4.2e4; //novy radek
     component deltaX, deltaY, in_out_diff;
     arma::sp_mat distances_inverse, cell_side_sizes;
     std::map<std::string, double> diff_coeffs;
     arma::sp_mat diff_coeffs_mat, diff_flows_mat, in_out_diff_mat;
+    double exponent_n;
 
     void init_cell_side_sizes();
     void init_diff_flows_mat();

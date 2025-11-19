@@ -539,7 +539,52 @@ void transport_module::init_cell_side_sizes() {
         }
     }
 }
+void transport_module::init_diff_flows_mat() {
+    // 1. Pøíprava základní geometrické matice (jako døíve)
+    diff_flows_mat.set_size(ncells, ncells);
+    diff_flows_mat.zeros();
 
+    // Zde se násobí plocha a inverzní vzdálenost (S/d)
+    // Toto vytvoøí matici s hodnotami jen na pozicích sousedù
+    arma::sp_mat geometry_mat = cell_side_sizes % distances_inverse;
+
+    // 2. Získání aktuální porozity
+    arma::vec porosity_vec = porosity.get_data();
+
+    // 3. Aplikace korekce na hranách (Smyèka pøes nenulové prvky)
+    // Projdeme všechny sousedy (kde je geometry_mat nenulová) a upravíme tok
+    for (arma::sp_mat::iterator it = geometry_mat.begin(); it != geometry_mat.end(); ++it) {
+        unsigned i = it.row(); // Index buòky "kam"
+        unsigned j = it.col(); // Index buòky "odkud"
+
+        if (i != j) { // Ignorujeme diagonálu (zatím)
+            // Výpoèet prùmìrné porozity na rozhraní bunìk i a j
+            double eps_avg = 0.5 * (porosity_vec(i) + porosity_vec(j));
+
+            // Výpoèet korekèního faktoru: (eps_avg)^n
+            double correction = std::pow(eps_avg, exponent_n);
+
+            // Zápis korigovaného toku do výsledné matice
+            // Tok = Geometrie * Korekce
+            diff_flows_mat(i, j) = (*it) * correction;
+        }
+    }
+
+    // 4. Dopoèítání diagonály (Zákon zachování hmoty)
+    // Diagonála musí být záporným souètem všech odtokù z buòky (øádku)
+    arma::vec row_sums(ncells);
+    for (unsigned i = 0; i < ncells; i++) {
+        // Seèteme všechny toky v øádku i (díky sparse matici je to rychlé)
+        row_sums(i) = arma::accu(diff_flows_mat.row(i));
+    }
+    // Nastavíme diagonálu
+    diff_flows_mat.diag() = -row_sums;
+
+    // 5. Odeètení vnìjší difúze (stávající logika)
+    diff_flows_mat -= in_out_diff_mat;
+}
+/**
+ 
 void transport_module::init_diff_flows_mat() {
     diff_flows_mat.set_size(ncells, ncells);
     diff_flows_mat.zeros();
@@ -551,7 +596,7 @@ void transport_module::init_diff_flows_mat() {
     diff_flows_mat.diag() = -row_sums;
     diff_flows_mat -= in_out_diff_mat;
 }
-
+ */
 void transport_module::init_in_out_diff_mat() {
     in_out_diff_mat.set_size(ncells, ncells);
     in_out_diff_mat.zeros();
