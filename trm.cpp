@@ -565,6 +565,19 @@ void trm_main::load_inputs(string input_file, bool require_all_comps)
             }
             XMLElement* diff_coeffs_elem = out.get_child_elem(child, "DiffusionCoefficients");
             trans.load_diff_coeffs(diff_coeffs_elem);
+
+            XMLElement* diff_exp_elem = out.get_child_elem(child, "DiffusionExponent", false);
+            if (diff_exp_elem != nullptr) {
+                // Načtení textového obsahu tagu jako double
+                trans.exponent_n = out.get_elem_double(diff_exp_elem);
+                log(BASIC) << "DEBUG: Nacteny exponent n = " << trans.exponent_n;
+                log(BASIC) << "Exponent n pro dynamickou difuzi nacten: " << trans.exponent_n << ".";
+            }
+            else {
+                // Nastavení bezpečné výchozí hodnoty (např. 1.0) pro případ, že tag chybí.
+                trans.exponent_n = 1.0;
+                log(WARNINGS) << "Tag <DiffusionExponent> nebyl nalezen. Pouzita vychozi hodnota n = 1.0.";
+            }
         }
         else if (tag_name == "ReactionModule") {
             out_react.set_xmldoc(&xmldoc);
