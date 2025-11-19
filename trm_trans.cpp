@@ -597,13 +597,48 @@ void transport_module::init_diff_flows_mat() {
     diff_flows_mat -= in_out_diff_mat;
 }
  */
+
+void transport_module::init_in_out_diff_mat() {
+    // 1. Inicializace matice (stejné jako pùvodnì)
+    in_out_diff_mat.set_size(ncells, ncells);
+    in_out_diff_mat.zeros();
+
+    // Naètení pùvodních koeficientù vnìjší difúze (statické hodnoty z XML)
+    arma::sp_mat tmp_in_out_diff = in_out_diff.get_data_sparse();
+
+    // 2. Získání aktuální dynamické porozity (to je to nové)
+    arma::vec porosity_vec = porosity.get_data();
+
+    // 3. Aplikace korekce (smyèka pøes všechny buòky)
+    for (unsigned i = 0; i < ncells; i++) {
+        // Získáme hodnotu koeficientu pro buòku i
+        double val = tmp_in_out_diff(i, 0);
+
+        // Pokud je v této buòce definován vnìjší tok (není nula)
+        if (std::abs(val) > 0.0) {
+            // Získáme porozitu v této buòce
+            double eps = porosity_vec(i);
+
+            // Bezpeènostní pojistka: porozita nesmí být záporná pro funkci pow
+            if (eps < 0) eps = 0;
+
+            // Vypoèítáme korekèní faktor: epsilon^n
+            double correction = std::pow(eps, exponent_n);
+
+            // Uložíme korigovanou hodnotu na diagonálu
+            // Výsledek = Pùvodní_koeficient * epsilon^n
+            in_out_diff_mat(i, i) = val * correction;
+        }
+    }
+}
+/*
 void transport_module::init_in_out_diff_mat() {
     in_out_diff_mat.set_size(ncells, ncells);
     in_out_diff_mat.zeros();
     arma::sp_mat tmp_in_out_diff = in_out_diff.get_data_sparse();
     in_out_diff_mat.diag() = tmp_in_out_diff.col(0);
 }
-
+*/
 void transport_module::load_diff_coeffs(XMLElement* diff_coeffs_elem){
     for (XMLElement* child_elem = diff_coeffs_elem->FirstChildElement(); child_elem != nullptr; child_elem = child_elem->NextSiblingElement()) {
         if (child_elem->Attribute("componentName") == nullptr) {
@@ -1265,6 +1300,7 @@ void transport_module::update_porosity(const std::vector<double>& new_porosity)
     // Pøepoèítej závislé matice
     init_volume();
 	init_cell_side_sizes();
+    init_in_out_diff_mat();//novy BP
     init_diff_flows_mat();
 
 
