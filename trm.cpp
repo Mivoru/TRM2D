@@ -1,4 +1,6 @@
 ﻿#include "trm.h"
+#include <chrono>
+#include <iostream>
 #include <fstream> /////////////////////
 #include "trm_react.h" 
 
@@ -253,14 +255,17 @@ void trm_main::activate_boundary_conditions()
  */
 void trm_main::calculate()
 {
+    // *** START MĚŘENÍ ***
+    auto start_time = std::chrono::high_resolution_clock::now();
+    // ********************
     trans.remove_results();
     react.remove_results();
-
+    
     //por_vot
     std::ofstream volume_log("corner_volumes.csv");
     volume_log << "time,top_left,middle,bottom_right\n";
     //
-
+    
         
     trans.activate();
     vector<double> tmp_porosity = trans.get_component_data("Porosity", "", -1);
@@ -333,7 +338,7 @@ void trm_main::calculate()
                     }
                 }
 
-
+                /*
                 fstream tiskmatice;
                 if (!tiskmatice.is_open()) { tiskmatice.open("matice2.txt", fstream::app); }
                 if (tiskmatice.is_open())       //if is used to writing out to text file
@@ -351,6 +356,7 @@ void trm_main::calculate()
                     //                    tiskmatice << "transport_names:" << endl << tn_print << endl;
                 }
                 if (tiskmatice.is_open()) { tiskmatice.close(); }
+                */
             }
             // transport activation follow-up, maybe make modified grid flow BC time dependant and move it to transport activation
             trans.modify_grid_flow(t_index);
@@ -369,7 +375,7 @@ void trm_main::calculate()
         }
         //por_vot
         unsigned ncells = trans.get_cell_count("");  // ZÍSKÁ POČET BUNĚK
-
+        /*
         // diff_flows_mat
         std::ofstream log_diff("diff_flows_debug.txt", std::ios::app);
         log_diff << "t_index: " << t_index << "\n";
@@ -382,7 +388,7 @@ void trm_main::calculate()
         );
         log_diff << "\n";
         log_diff.close();
-
+        */
         std::vector<double> current_por = trans.get_component_data("Porosity", "", -1);
         if (!current_por.empty()) {
             std::cout << "[DEBUG] t_index = " << t_index << ", porosity[0] = " << current_por[0] << std::endl;
@@ -406,13 +412,13 @@ void trm_main::calculate()
         volume_log << t << "," << top_left << "," << middle << "," << bottom_right << "\n";
 
 
-
+        
         //
         if (react.is_calculated_step(step_index)) {
 // TOHLE NEMA BYT ZAKOMENTOVANE!!!
             react.calculate(t_index, t, curr_time_step, transport_concs, transport_names, mapping);
         }
-
+        
 
 
         tc = arma::conv_to<arma::rowvec>::from(transport_concs);           //Variable tc contains concentractions vector, transformated from transport_concs
@@ -457,6 +463,24 @@ void trm_main::calculate()
 
     log(BASIC) << "Calculation of time steps loop ended.";
     react.close();
+    // *** KONEC MĚŘENÍ A VÝPIS ***
+    auto end_time = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsed = end_time - start_time;
+
+    // 1. Výpis do konzole
+    std::cout << "\n------------------------------------------------" << std::endl;
+    std::cout << " Vypocet dokoncen!" << std::endl;
+    std::cout << " Celkovy cas simulace: " << elapsed.count() << " sekund" << std::endl;
+    std::cout << "------------------------------------------------\n" << std::endl;
+
+    // 2. Zápis do souboru (režim append - přidává na konec)
+    std::ofstream time_file("vysledky_rychlosti.txt", std::ios::app);
+    if (time_file.is_open()) {
+        // Můžete si sem přidat i poznámku, např. zda je to verze s n=1.0 nebo n=1.2
+        time_file << "Simulace dokoncena. Cas: " << elapsed.count() << " s" << std::endl;
+        time_file.close();
+    }
+    // ****************************
 } 
 
 /**
@@ -577,6 +601,16 @@ void trm_main::load_inputs(string input_file, bool require_all_comps)
                 // Nastavení bezpečné výchozí hodnoty (např. 1.0) pro případ, že tag chybí.
                 trans.exponent_n = 1.0;
                 log(WARNINGS) << "Tag <DiffusionExponent> nebyl nalezen. Pouzita vychozi hodnota n = 1.0.";
+            }
+            XMLElement* density_elem = out.get_child_elem(child, "WaterDensity", false);
+            if (density_elem != nullptr) {
+                trans.water_density = out.get_elem_double(density_elem);
+                log(BASIC) << "Water density nacteno z XML: " << trans.water_density;
+            }
+            else {
+                trans.water_density = 1.0;
+                // Volitelné: logovat, že se používá default
+                // log(BASIC) << "Water density nenalezeno, pouzita vychozi hodnota 1.0.";
             }
         }
         else if (tag_name == "ReactionModule") {

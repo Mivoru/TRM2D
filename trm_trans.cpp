@@ -14,7 +14,7 @@ transport_module::transport_module()
     conductivity_trans.set_metadata("", "", "denseVector", "double", "3");
     conductivity_trans.set_default_value(1);
     position.set_metadata("", "", "sparseMatrix", "int", "0");
-
+    water_density = 1.0;
     save_csv_debug = false;
     numerical_tolerance = numeric_limits<double>::quiet_NaN();
 }
@@ -483,7 +483,7 @@ void transport_module::init_volume()
     }
 
 
-    volume_diag_inverse = volume.get_data() % porosity.get_data();
+    volume_diag_inverse = volume.get_data() % porosity.get_data() * water_density;
     volume_diag_inverse = diagmat(arma::ones<arma::vec>(ncells) / volume_diag_inverse, 0);
 }
 
@@ -540,47 +540,44 @@ void transport_module::init_cell_side_sizes() {
     }
 }
 void transport_module::init_diff_flows_mat() {
-    // 1. Pøíprava základní geometrické matice (jako døíve)
+    // 1. Pøíprava základní geometrické matice 
     diff_flows_mat.set_size(ncells, ncells);
     diff_flows_mat.zeros();
 
     // Zde se násobí plocha a inverzní vzdálenost (S/d)
-    // Toto vytvoøí matici s hodnotami jen na pozicích sousedù
     arma::sp_mat geometry_mat = cell_side_sizes % distances_inverse;
 
     // 2. Získání aktuální porozity
     arma::vec porosity_vec = porosity.get_data();
 
-    // 3. Aplikace korekce na hranách (Smyèka pøes nenulové prvky)
-    // Projdeme všechny sousedy (kde je geometry_mat nenulová) a upravíme tok
+    // 3. Aplikace korekce na hranách
+    // Projdeme všechny sousedy  
     for (arma::sp_mat::iterator it = geometry_mat.begin(); it != geometry_mat.end(); ++it) {
-        unsigned i = it.row(); // Index buòky "kam"
-        unsigned j = it.col(); // Index buòky "odkud"
+        unsigned i = it.row(); 
+        unsigned j = it.col(); 
 
-        if (i != j) { // Ignorujeme diagonálu (zatím)
+        if (i != j) { 
             // Výpoèet prùmìrné porozity na rozhraní bunìk i a j
             double eps_avg = 0.5 * (porosity_vec(i) + porosity_vec(j));
 
             // Výpoèet korekèního faktoru: (eps_avg)^n
             double correction = std::pow(eps_avg, exponent_n);
 
-            // Zápis korigovaného toku do výsledné matice
             // Tok = Geometrie * Korekce
             diff_flows_mat(i, j) = (*it) * correction;
         }
     }
 
-    // 4. Dopoèítání diagonály (Zákon zachování hmoty)
-    // Diagonála musí být záporným souètem všech odtokù z buòky (øádku)
+    // 4. Dopoèítání diagonály 
     arma::vec row_sums(ncells);
     for (unsigned i = 0; i < ncells; i++) {
-        // Seèteme všechny toky v øádku i (díky sparse matici je to rychlé)
+        // Seèteme všechny toky v øádku i 
         row_sums(i) = arma::accu(diff_flows_mat.row(i));
     }
     // Nastavíme diagonálu
     diff_flows_mat.diag() = -row_sums;
 
-    // 5. Odeètení vnìjší difúze (stávající logika)
+    // 5. Odeètení vnìjší difúze 
     diff_flows_mat -= in_out_diff_mat;
 }
 /**
@@ -599,33 +596,28 @@ void transport_module::init_diff_flows_mat() {
  */
 
 void transport_module::init_in_out_diff_mat() {
-    // 1. Inicializace matice (stejné jako pùvodnì)
+    // 1. Inicializace matice 
     in_out_diff_mat.set_size(ncells, ncells);
     in_out_diff_mat.zeros();
 
-    // Naètení pùvodních koeficientù vnìjší difúze (statické hodnoty z XML)
     arma::sp_mat tmp_in_out_diff = in_out_diff.get_data_sparse();
 
-    // 2. Získání aktuální dynamické porozity (to je to nové)
+    // 2. Získání aktuální dynamické porozity 
     arma::vec porosity_vec = porosity.get_data();
 
-    // 3. Aplikace korekce (smyèka pøes všechny buòky)
     for (unsigned i = 0; i < ncells; i++) {
         // Získáme hodnotu koeficientu pro buòku i
         double val = tmp_in_out_diff(i, 0);
 
-        // Pokud je v této buòce definován vnìjší tok (není nula)
         if (std::abs(val) > 0.0) {
             // Získáme porozitu v této buòce
             double eps = porosity_vec(i);
 
-            // Bezpeènostní pojistka: porozita nesmí být záporná pro funkci pow
             if (eps < 0) eps = 0;
 
             // Vypoèítáme korekèní faktor: epsilon^n
             double correction = std::pow(eps, exponent_n);
 
-            // Uložíme korigovanou hodnotu na diagonálu
             // Výsledek = Pùvodní_koeficient * epsilon^n
             in_out_diff_mat(i, i) = val * correction;
         }
@@ -799,7 +791,7 @@ void transport_module::modify_grid_flow(unsigned bc_time)
     in_out_flow_modif.zeros(); // sem musi prijit vynulovani matice in_out_flow_modif
     in_out_flow_modif.diag() = tmp_in_out_flow.col(0);
     in_out_flow_modif = -in_out_flow_modif;
-
+    /*
     fstream tiskmatice;
     if (!tiskmatice.is_open()) { tiskmatice.open("matice1.txt", fstream::app); }
     if (tiskmatice.is_open())       //if is used to writing out to text file
@@ -811,7 +803,7 @@ void transport_module::modify_grid_flow(unsigned bc_time)
         tiskmatice << "in_out_flow[0]:" << endl << in_out_flow[0].get_data_sparse() << endl;
     }
     if (tiskmatice.is_open()) { tiskmatice.close(); }
-
+    */
     if (save_csv_debug) {
         ostringstream oss;
         oss << "GridFlowModified" << bc_time << ".csv";
@@ -962,7 +954,7 @@ void transport_module::calculate(unsigned t_index, double time, vector<double>& 
             in_comps(row, col) = comp_data(row, 0);
         }
     }
-    
+    /*
     fstream tiskmatice;
     if (!tiskmatice.is_open()) { tiskmatice.open("matice.txt", fstream::app); }
     if (tiskmatice.is_open())       //if is used to writing out to text file
@@ -989,11 +981,11 @@ void transport_module::calculate(unsigned t_index, double time, vector<double>& 
         //tiskmatice << "distancesY:" << endl << distancesY << endl;
     }
     if (tiskmatice.is_open()) { tiskmatice.close(); }
-
+    */
     transport_components_mat += volume_diag_inverse * (in_out_flow_modif * in_comps * curr_time_step + grid_flow_modif * transport_components_mat * curr_time_step +
         diff_flows_mat * transport_components_mat * diff_coeffs_mat * curr_time_step + in_out_diff_mat * in_comps * diff_coeffs_mat * curr_time_step);
 
-
+    /*
     if (!tiskmatice.is_open()) { tiskmatice.open("matice3.txt", fstream::app); }
     if (tiskmatice.is_open())       //if is used to writing out to text file
     {
@@ -1019,9 +1011,11 @@ void transport_module::calculate(unsigned t_index, double time, vector<double>& 
         //tiskmatice << "distancesY:" << endl << distancesY << endl;
     }
     if (tiskmatice.is_open()) { tiskmatice.close(); }
+    */
     //transport_components_mat += volume_diag_inverse * (in_out_flow_modif * in_comps * curr_time_step + grid_flow_modif * transport_components_mat * curr_time_step);
     //transport_components_mat += volume_diag_inverse * (in_out_flow_modif * in_comps * curr_time_step + (grid_flow_modif + diff_flow_coeff * diff_flow_mat) * transport_components_mat * curr_time_step); verze Sembery
     //transport_components_mat += volume_diag_inverse * (in_out_flow_modif * in_comps * bc_times_steps[curr_bc_time] + grid_flow_modif * transport_components_mat * bc_times_steps[curr_bc_time]); //verze Samoilova
+    /*
     if (!tiskmatice.is_open()) { tiskmatice.open("maticePor.txt", fstream::app); }
     if (tiskmatice.is_open())    
     {
@@ -1036,6 +1030,7 @@ void transport_module::calculate(unsigned t_index, double time, vector<double>& 
 
     }
     if (tiskmatice.is_open()) { tiskmatice.close(); }
+    */
     mapping = arma::conv_to<vector<double>>::from(transport_components_mat.col(0));
 
     // change concentration sent to the reaction module

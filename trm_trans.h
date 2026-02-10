@@ -64,6 +64,7 @@ public:
     std::map<std::string, double> diff_coeffs;
     arma::sp_mat diff_coeffs_mat, diff_flows_mat, in_out_diff_mat;
     double exponent_n;
+    double water_density;
 
     void init_cell_side_sizes();
     void init_diff_flows_mat();
@@ -92,6 +93,8 @@ private:
     std::map<unsigned, std::map<std::string, component>>* get_components(const std::string& category); //!< gets variable with all components of given category
     arma::sp_mat conv_sp_imat_to_sp_mat(arma::sp_imat sp_imatrix); //!< converts sp_imat to sp_mat
     void check_in_out_flow(unsigned bc_time); //!< checks if inflow/outflow values are correct
+
+
 };
 
 #endif // TRM_TRANS_H_INCLUDED

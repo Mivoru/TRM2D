@@ -1629,6 +1629,7 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
     for (unsigned c = 0; c < ncells; ++c) {
         volume_quartz[c] = selected_output[volume_col_index * ncells + c];
     }
+    /*
     std::ofstream vol_log1("volume_quartz.txt", std::ios::app);
     vol_log1 << "t_index: " << t_index << "\n";
     for (size_t i = 0; i < volume_quartz.size(); ++i) {
@@ -1636,12 +1637,12 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
     }
     vol_log1 << "\n";
     vol_log1.close();
-
+    */
     if (volume_quartz_prev.empty()) {
         volume_quartz_prev = volume_quartz;
         return;
     }
-
+    
     std::vector<double> delta_volume(ncells);
     for (unsigned c = 0; c < ncells; ++c) {
         delta_volume[c] = volume_quartz[c] - volume_quartz_prev[c];
@@ -1652,6 +1653,7 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
     //arma::mat cell_volume_mat = components_for_factors["representativeVolume"]->get_data();
     //std::vector<double> cell_volume = arma::conv_to<std::vector<double>>::from(cell_volume_mat);
     std::vector<double> cell_volume(ncells, sett.get_double("representativeVolume"));
+    /*
     std::ofstream vol_log("volume_debug.txt", std::ios::app);
     vol_log << "t_index: " << t_index << "\n";
     for (size_t i = 0; i < cell_volume.size(); ++i) {
@@ -1659,11 +1661,12 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
     }
     vol_log << "\n";
     vol_log.close();
-
+    */
     std::vector<double> delta_n(ncells);
     for (unsigned c = 0; c < ncells; ++c) {
         delta_n[c] = delta_volume[c] / cell_volume[c];
     }
+    /*
 	std::ofstream delta_log("delta_debug.txt", std::ios::app);
 	delta_log << "t_index: " << t_index << "\n";
 	for (size_t i = 0; i < delta_n.size(); ++i) {
@@ -1671,7 +1674,7 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
 	}
 	delta_log << "\n";
 	delta_log.close();
-
+    */
     arma::mat porosity_mat = components_for_factors["porosity"]->get_data();
     std::vector<double> porosity_old = arma::conv_to<std::vector<double>>::from(porosity_mat);
     std::vector<double> porosity_new(ncells);
@@ -1688,7 +1691,7 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
     }
     components_for_factors["porosity"]->set_data(porosity_new_mat, false);
 
-
+    
     std::ofstream porosity_log("porosity_over_time.txt", std::ios::app);
     if (t_index == 0) {
         porosity_log << "t_index";
@@ -1701,7 +1704,7 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
         porosity_log << "," << std::setprecision(12) << n;
     porosity_log << "\n";
     porosity_log.close();
-
+    
     std::cout << "[DEBUG] t_index = " << t_index
         << ", delta_volume[0] = " << delta_volume[0]
         << ", delta_n[0] = " << delta_n[0]
