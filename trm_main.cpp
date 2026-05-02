@@ -19,7 +19,8 @@ int main(int argc, char** argv)
         }
         else {
             //throw trm_error("No input XML specified as program argument.");
-            input_file = "TRMexample.xml"; // prechodne pro ladeni
+            //input_file = "TRMexample10x.xml"; // prechodne pro ladeni
+            input_file = "TRM_calcite.xml";
         }
         trm.load_inputs(input_file);
         trm.calculate();
