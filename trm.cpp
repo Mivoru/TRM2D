@@ -413,13 +413,13 @@ void trm_main::calculate()
 
 
         
-        //
+        
         if (react.is_calculated_step(step_index)) {
 // TOHLE NEMA BYT ZAKOMENTOVANE!!!
             react.calculate(t_index, t, curr_time_step, transport_concs, transport_names, mapping);
         }
         
-
+        
 
         tc = arma::conv_to<arma::rowvec>::from(transport_concs);           //Variable tc contains concentractions vector, transformated from transport_concs
 

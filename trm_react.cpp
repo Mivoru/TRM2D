@@ -1681,8 +1681,10 @@ void reaction_module::update_porosity_from_quartz_volume(unsigned t_index) {
     for (unsigned c = 0; c < ncells; ++c) {
         porosity_new[c] = porosity_old[c] - delta_n[c];
         if (porosity_new[c] > 1.0) porosity_new[c] = 1.0;
-        if (porosity_new[c] < 0.0) porosity_new[c] = 0.0;
-
+        if (porosity_new[c] < 1e-8) {
+            porosity_new[c] = 1e-8;
+        }
+        
     }
 
     arma::mat porosity_new_mat(ncells, 1);

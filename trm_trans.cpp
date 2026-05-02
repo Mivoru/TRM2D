@@ -556,12 +556,21 @@ void transport_module::init_diff_flows_mat() {
         unsigned i = it.row(); 
         unsigned j = it.col(); 
 
-        if (i != j) { 
-            // Výpoèet prùmìrné porozity na rozhraní bunìk i a j
-            double eps_avg = 0.5 * (porosity_vec(i) + porosity_vec(j));
+        if (i != j) {
+            double eps_i = porosity_vec(i);
+            double eps_j = porosity_vec(j);
+            double eps_harm;
 
-            // Výpoèet korekèního faktoru: (eps_avg)^n
-            double correction = std::pow(eps_avg, exponent_n);
+            // Výpoèet harmonického prùmìru porozity na rozhraní
+            if ((eps_i + eps_j) > 1e-12) {
+                eps_harm = (2.0 * eps_i * eps_j) / (eps_i + eps_j);
+            }
+            else {
+                eps_harm = 0.0;
+            }
+
+            // Výpoèet korekèního faktoru dle Archieho: (eps_harm)^n
+            double correction = std::pow(eps_harm, exponent_n);
 
             // Tok = Geometrie * Korekce
             diff_flows_mat(i, j) = (*it) * correction;
@@ -1282,6 +1291,7 @@ void transport_module::serialize()
  */
 void transport_module::update_porosity(const std::vector<double>& new_porosity)
 {
+    
     if (new_porosity.size() != ncells) {
         throw trm_error("update_porosity: velikost vektoru porozity nesouhlasí s poètem bunìk.");
     }
@@ -1300,6 +1310,7 @@ void transport_module::update_porosity(const std::vector<double>& new_porosity)
 
 
     std::cout << "[DEBUG] update_porosity: porosity[0] = " << new_porosity[0] << std::endl;
+    
 }
 
 
